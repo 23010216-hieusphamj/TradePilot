@@ -1,0 +1,14 @@
+{
+  "name": "TradePilot AI (Laravel 13 + PHP 8.3 + Node)",
+  "image": "mcr.microsoft.com/devcontainers/php:1-8.3",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+  "forwardPorts": [8000, 5173],
+  "portsAttributes": {
+    "8000": { "label": "Laravel app", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "composer install && cp -n .env.example .env && php artisan key:generate && npm install && touch database/database.sqlite && php artisan migrate --seed && npm run build"
+}
